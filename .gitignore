@@ -1,20 +1,24 @@
 # Python
 __pycache__/
 *.pyc
+.DS_Store
 .env
 venv/
 .venv/
-.DS_Store
 
 # Data & outputs
 dataset/
+dataset_subsets/
 uploads/
 *.keras
 *.h5
 *.ckpt
 *.log
 
-# Flask/SQLAlchemy
-instance/
+# DB
 *.sqlite
 *.db
+
+# IDE
+.vscode/
+.idea/
