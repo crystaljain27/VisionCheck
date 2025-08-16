@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}VisionCheck{% endblock %}</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- Dark Gradient Theme --- */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #141e30, #243b55);
+      color: #f0f0f0;
+      padding-bottom: 80px;
+    }
+
+    .navbar {
+      background-color: rgba(0, 0, 0, 0.3) !important;
+      backdrop-filter: blur(10px);
+    }
+
+    .content-container {
+      margin-top: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    /* Main content cards */
+    .card {
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(5px);
+    }
+
+    /* Text colors inside the card */
+    .card .card-title, .card .text-muted, .card p, .card h1, .form-label {
+      color: #f8f9fa !important;
+    }
+
+    /* Buttons */
+    .btn-primary { background-color: #007bff; border-color: #007bff; }
+    .btn-primary:hover { background-color: #0056b3; border-color: #0056b3; }
+    .btn-success { background-color: #28a745; border-color: #28a745; }
+    .btn-success:hover { background-color: #218838; border-color: #1e7e34; }
+
+    /* --- Results Table Styling (force overrides) --- */
+
+    /* Remove any default white background on table elements */
+    .table,
+    .table thead,
+    .table tbody,
+    .table tr,
+    .table th,
+    .table td {
+      background-color: transparent !important;
+    }
+
+    /* Force dark background on data rows and cells */
+    .table tbody tr,
+    .table tbody tr td {
+      background-color: #1c2331 !important;
+      color: #f0f0f0 !important;
+      border-color: #2d3748 !important;
+    }
+
+    /* Header styling */
+    .table thead th {
+      background-color: rgba(255,255,255,0.08) !important;
+      color: #f0f0f0 !important;
+      border-color: #2d3748 !important;
+    }
+
+    /* Hover state */
+    .table-hover tbody tr:hover > td,
+    .table-hover tbody tr:hover > th {
+      background-color: #2d3748 !important;
+      color: #f0f0f0 !important;
+    }
+
+    /* Progress track inside cells (avoid light track) */
+    .table tbody tr td .progress {
+      background-color: #3b4353 !important; /* darker track */
+      height: 25px;
+    }
+
+    /* Make wrappers transparent to avoid any white behind */
+    .table-responsive, .card, .card-body {
+      background-color: transparent !important;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: rgba(0, 0, 0, 0.5);
+      padding: 1rem 0;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      text-align: center;
+    }
+
+    .flash-messages {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1050;
+    }
+
+    .alert { opacity: 0.95; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="/">👁️ VisionCheck AI</a>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          {% if current_user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('view_history') }}">History</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('logout') }}">Logout</a></li>
+          {% else %}
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('login') }}">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('signup') }}">Sign Up</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container content-container">
+    <!-- Flash Messages -->
+    <div class="flash-messages">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+    </div>
+
+    {% block content %}{% endblock %}
+  </div>
+
+  <div class="footer">
+    <p class="m-0">&copy; 2025 VisionCheck. For research purposes only.</p>
+  </div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.env
+venv/
+.venv/
+.DS_Store
+
+# Data & outputs
+dataset/
+uploads/
+*.keras
+*.h5
+*.ckpt
+*.log
+
+# Flask/SQLAlchemy
+instance/
+*.sqlite
+*.db

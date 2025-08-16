@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Prediction Results{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h1 class="card-title text-center mb-4">Prediction Results</h1>
+    <div class="table-responsive">
+      <!-- IMPORTANT: do NOT use table-striped or table-light -->
+      <table class="table table-hover align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th scope="col">Filename</th>
+            <th scope="col">Predicted Disease</th>
+            <th scope="col" style="width: 30%;">Confidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for pred in predictions %}
+            {% set conf = pred.result.confidence * 100 %}
+            {% if conf > 80 %}
+              {% set color = 'bg-success' %}
+            {% elif conf > 50 %}
+              {% set color = 'bg-warning' %}
+            {% else %}
+              {% set color = 'bg-danger' %}
+            {% endif %}
+            <tr>
+              <td class="text-light"><strong>{{ pred.filename }}</strong></td>
+              <td class="text-light"><strong>{{ pred.result.class }}</strong></td>
+              <td>
+                <div class="progress" role="progressbar" aria-label="Confidence" aria-valuenow="{{ conf }}" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-bar {{ color }}" style="width: {{ conf }}%;">
+                    {{ conf|round(1) }}%
+                  </div>
+                </div>
+              </td>
+            </tr>
+          {% else %}
+            <tr><td colspan="3" class="text-center text-light">No predictions were generated.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="text-center mt-4">
+      <a href="/" class="btn btn-primary">Upload More Images</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
